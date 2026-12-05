@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dr. Leena Srivastava | Dental Clinic in Indore</title>
+  <meta name="description" content="Dr. Leena Srivastava is a dental clinic in Indore, Madhya Pradesh. Request an appointment or contact the clinic for dental care.">
+  <link rel="canonical" href="/">
+  <meta property="og:title" content="Dr. Leena Srivastava | Dental Clinic">
+  <meta property="og:description" content="Personalized dental care with comfort, compassion and confidence in Indore.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"Dentist",
+    "name":"Dr. Leena Srivastava",
+    "telephone":"+91 98932 72948",
+    "address":{
+      "@type":"PostalAddress",
+      "streetAddress":"130, 134–136, Anand Bazar, Khajrana Main Road, Baikunth Dham",
+      "addressLocality":"Indore",
+      "addressRegion":"Madhya Pradesh",
+      "postalCode":"452018",
+      "addressCountry":"IN"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="nav-wrap" id="top">
+    <nav class="nav container" aria-label="Primary navigation">
+      <a class="brand" href="#top" aria-label="Dr. Leena Srivastava home">
+        <span class="brand-mark">LS</span>
+        <span>Dr. Leena Srivastava<small>Dental Clinic</small></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#why-us">Why us</a>
+        <a href="#contact">Contact</a>
+        <a class="nav-cta" href="#appointment">Book Appointment</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Dental care in Indore</p>
+          <h1>Your Smile Deserves<br><em>the Best Care.</em></h1>
+          <p class="hero-lead">Personalized dental care with comfort, compassion, and confidence. Let us help you achieve a healthier, brighter smile.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#appointment">Book an Appointment <span aria-hidden="true">→</span></a>
+            <button class="btn btn-secondary" type="button" data-open-chat>Chat With Our Dental Assistant</button>
+          </div>
+          <div class="trust-row">
+            <div class="rating"><strong>{{ clinic.rating }}</strong><span class="stars" aria-label="4.9 out of 5 stars">★★★★★</span><small>Based on {{ clinic.review_count }} Google reviews</small></div>
+            <div class="divider"></div>
+            <div class="location-small"><span class="pin">●</span><div><strong>Khajrana, Indore</strong><small>Anand Bazar, M.P.</small></div></div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="image-frame">
+            <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1100&q=88" alt="Modern dental clinic treatment room">
+            <div class="doctor-card">
+              <div class="doctor-avatar">LS</div>
+              <div><strong>Dr. Leena Srivastava</strong><small>Dental Clinic</small></div>
+              <span class="verified" title="Women-owned business">✓</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about section" id="about">
+      <div class="container about-grid">
+        <div class="about-photo">
+          <div class="about-photo-label"><span>Woman-owned</span><small>Clinic in Indore</small></div>
+          <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=900&q=88" alt="Doctor profile placeholder">
+        </div>
+        <div class="about-copy">
+          <p class="eyebrow">Meet your dentist</p>
+          <h2>Care that starts with<br><em>listening.</em></h2>
+          <p>Dr. Leena Srivastava believes that every patient deserves clear explanations, thoughtful planning, and a comfortable dental experience.</p>
+          <p>Our approach is centered on patient concerns, transparent communication, and helping you understand your options before any care is provided.</p>
+          <dl class="doctor-details">
+            <div><dt>Qualifications</dt><dd>To be added from clinic records</dd></div>
+            <div><dt>Experience</dt><dd>To be added from clinic records</dd></div>
+          </dl>
+          <a class="text-link" href="#appointment">Request a consultation <span>→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="services section" id="services">
+      <div class="container">
+        <div class="section-heading">
+          <div><p class="eyebrow">Dental services</p><h2>Care for every smile</h2></div>
+          <p>Explore proposed service categories. Availability should be confirmed directly with the clinic.</p>
+        </div>
+        <div class="service-grid">
+          {% set services = [
+            ("01","General Dentistry","Routine dental care and oral health consultations."),
+            ("02","Root Canal Treatment","Care for concerns affecting the inner tooth."),
+            ("03","Teeth Cleaning","Professional scaling and cleaning support."),
+            ("04","Dental Fillings","Restoration options for damaged teeth."),
+            ("05","Teeth Whitening","Cosmetic options for a brighter-looking smile."),
+            ("06","Dental Implants","Replacement solutions for missing teeth."),
+            ("07","Braces & Orthodontics","Options for alignment and bite concerns."),
+            ("08","Cosmetic Dentistry","Treatment options to improve dental appearance."),
+            ("09","Tooth Extraction","Assessment and guidance for problematic teeth."),
+            ("10","Gum Treatment","Professional care for gum-related concerns."),
+            ("11","Children's Dental Care","Gentle dental care for younger patients."),
+            ("12","Smile Makeover","Personalized cosmetic consultation.")
+          ] %}
+          {% for number,title,description in services %}
+          <article class="service-card">
+            <span class="service-number">{{ number }}</span>
+            <div class="service-icon" aria-hidden="true">+</div>
+            <h3>{{ title }}</h3>
+            <p>{{ description }}</p>
+            <div class="card-actions"><a href="#appointment">Book appointment</a><span>→</span></div>
+          </article>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <section class="why-us section" id="why-us">
+      <div class="container why-grid">
+        <div>
+          <p class="eyebrow">Why choose us</p>
+          <h2>A more thoughtful<br><em>dental experience.</em></h2>
+        </div>
+        <div class="reason-grid">
+          <article><span>01</span><h3>Patient-focused care</h3><p>Your concerns and comfort guide the consultation.</p></article>
+          <article><span>02</span><h3>Personalized planning</h3><p>Options should be explained clearly and individually.</p></article>
+          <article><span>03</span><h3>Clear communication</h3><p>Transparent discussion of next steps and questions.</p></article>
+          <article><span>04</span><h3>Convenient location</h3><p>Easy to find in the Anand Bazar area of Indore.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="testimonial section">
+      <div class="container testimonial-card">
+        <div class="google-mark">G</div>
+        <div><p class="eyebrow">Patient experience</p><h2>{{ clinic.rating }}/5</h2></div>
+        <div class="testimonial-copy"><span class="stars">★★★★★</span><p>Based on {{ clinic.review_count }} Google reviews.</p><a class="text-link" href="https://www.google.com/search?q=Dr+Leena+Srivastava+Dental+Clinic+Indore" target="_blank" rel="noopener">Read our Google reviews <span>→</span></a></div>
+      </div>
+    </section>
+
+    <section class="appointment section" id="appointment">
+      <div class="container booking-grid">
+        <div class="booking-copy">
+          <p class="eyebrow">Appointment request</p>
+          <h2>Ready to plan<br><em>your visit?</em></h2>
+          <p>Share your preferred date and time. This is a request, not a confirmed booking; the clinic must verify availability.</p>
+          <div class="booking-note"><span>i</span><p>For severe pain, facial swelling, or trouble breathing or swallowing, seek immediate professional medical care.</p></div>
+        </div>
+        <form class="booking-form" id="booking-form">
+          <div class="form-row">
+            <label>Patient full name *<input name="name" autocomplete="name" required></label>
+            <label>Mobile number *<input name="mobile" inputmode="tel" autocomplete="tel" placeholder="10-digit Indian mobile number" required></label>
+          </div>
+          <label>Email address<input name="email" type="email" autocomplete="email"></label>
+          <div class="form-row">
+            <label>Preferred date *<input name="preferred_date" type="date" required></label>
+            <label>Preferred time *<select name="preferred_time" required><option value="">Select time</option><option>Morning</option><option>Afternoon</option><option>Evening</option></select></label>
+          </div>
+          <label>Dental concern<select name="concern"><option value="">Select a concern</option><option>General consultation</option><option>Tooth pain</option><option>Cleaning or scaling</option><option>Orthodontic enquiry</option><option>Cosmetic dentistry</option><option>Other</option></select></label>
+          <label>Additional message<textarea name="message" rows="4" placeholder="Tell us anything that may help prepare for your request"></textarea></label>
+          <label class="check-label"><input name="consent" type="checkbox" required><span>I consent to using these details to respond to my appointment request.</span></label>
+          <button class="btn btn-primary form-submit" type="submit">Submit Appointment Request <span>→</span></button>
+          <p class="form-status" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="contact section" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-copy">
+          <p class="eyebrow">Visit or contact</p>
+          <h2>Let’s take care of<br><em>your smile.</em></h2>
+          <address>{{ clinic.address }}</address>
+          <div class="contact-actions">
+            <a class="btn btn-primary" href="tel:+919893272948">Call {{ clinic.phone }}</a>
+            <a class="btn btn-secondary" href="https://wa.me/{{ WHATSAPP_NUMBER if WHATSAPP_NUMBER is defined else '919893272948' }}?text=Hello%20Dr.%20Leena%20Srivastava%27s%20Clinic.%20I%20would%20like%20to%20enquire%20about%20a%20dental%20appointment." target="_blank" rel="noopener">WhatsApp</a>
+          </div>
+          <dl class="clinic-hours"><div><dt>Clinic timings</dt><dd>To be verified and updated</dd></div><div><dt>Google Maps</dt><dd><a href="https://www.google.com/maps/search/?api=1&query=PVGV%2BJR%20Indore%20Madhya%20Pradesh" target="_blank" rel="noopener">Get directions</a></dd></div></dl>
+        </div>
+        <div class="contact-map">
+          <iframe title="Map showing Dr. Leena Srivastava Dental Clinic in Indore" src="https://www.google.com/maps?q=PVGV%2BJR%20Indore%20Madhya%20Pradesh&output=embed" loading="lazy"></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <a class="brand brand-light" href="#top"><span class="brand-mark">LS</span><span>Dr. Leena Srivastava<small>Dental Clinic</small></span></a>
+      <p>130, 134–136, Anand Bazar, Khajrana Main Road,<br>Baikunth Dham, Indore 452018</p>
+      <div class="footer-links"><a href="#about">About</a><a href="#services">Services</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div>
+    </div>
+  </footer>
+
+  <a class="whatsapp-float" href="https://wa.me/919893272948?text=Hello%20Dr.%20Leena%20Srivastava%27s%20Clinic.%20I%20would%20like%20to%20enquire%20about%20a%20dental%20appointment." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><span>WhatsApp</span><b>WA</b></a>
+
+  <button class="chat-float" type="button" data-open-chat aria-label="Open Smile Assistant"><span class="chat-icon">•••</span><span>Smile Assistant</span></button>
+  <aside class="chat-window" aria-label="Smile Assistant" aria-hidden="true">
+    <header><div class="chat-avatar">LS</div><div><strong>Smile Assistant</strong><small><i></i> Virtual dental assistant</small></div><button type="button" data-close-chat aria-label="Close chat">×</button></header>
+    <div class="chat-messages" id="chat-messages">
+      <div class="bot-message">Hello! 👋 Welcome to Dr. Leena Srivastava's Dental Clinic. I'm your virtual dental assistant. How can I help you today?</div>
+    </div>
+    <div class="quick-actions">
+      <button type="button" data-chat-message="I would like to book an appointment">Book an appointment</button>
+      <button type="button" data-chat-message="What dental services are available?">Dental services</button>
+      <button type="button" data-chat-message="What is the clinic address?">Clinic location</button>
+      <button type="button" data-chat-message="What are the clinic timings?">Clinic timings</button>
+      <button type="button" data-chat-message="I need to contact the clinic">Contact the clinic</button>
+    </div>
+    <form class="chat-form" id="chat-form"><input name="message" placeholder="Type your message..." autocomplete="off" required><button type="submit" aria-label="Send message">→</button></form>
+    <p class="chat-disclaimer">Informational assistant, not a doctor.</p>
+  </aside>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clinic Admin Dashboard</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body class="admin-page">
+  <header class="admin-header">
+    <a class="brand" href="/">LS <span>Dental Clinic</span></a>
+    <a class="text-link" href="/admin/logout">Log out</a>
+  </header>
+  <main class="admin-main">
+    <div class="section-heading"><div><p class="eyebrow">Clinic management</p><h1>Admin dashboard</h1></div></div>
+    <section class="stats-grid">
+      <article><span>Total requests</span><strong>{{ counts.total }}</strong></article>
+      <article><span>Pending</span><strong>{{ counts.pending }}</strong></article>
+      <article><span>Approved</span><strong>{{ counts.approved }}</strong></article>
+      <article><span>Cancelled</span><strong>{{ counts.cancelled }}</strong></article>
+    </section>
+
+    <section class="admin-section">
+      <h2>Appointment requests</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Reference</th><th>Patient</th><th>Mobile</th><th>Preferred</th><th>Status</th><th>Submitted</th></tr></thead>
+          <tbody>
+          {% for row in appointments %}
+            <tr>
+              <td>{{ row.reference }}</td><td>{{ row.name }}</td><td>{{ row.mobile }}</td>
+              <td>{{ row.preferred_date }} · {{ row.preferred_time }}</td>
+              <td>
+                <select class="status-select" data-id="{{ row.id }}">
+                  {% for status in ("Pending", "Approved", "Cancelled") %}
+                    <option {% if row.status == status %}selected{% endif %}>{{ status }}</option>
+                  {% endfor %}
+                </select>
+              </td>
+              <td>{{ row.created_at }}</td>
+            </tr>
+          {% else %}
+            <tr><td colspan="6">No appointment requests yet.</td></tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="admin-section">
+      <h2>Patient enquiries</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Name</th><th>Mobile</th><th>Email</th><th>Message</th><th>Submitted</th></tr></thead>
+          <tbody>
+          {% for row in enquiries %}
+            <tr><td>{{ row.name }}</td><td>{{ row.mobile }}</td><td>{{ row.email or "—" }}</td><td>{{ row.message }}</td><td>{{ row.created_at }}</td></tr>
+          {% else %}
+            <tr><td colspan="5">No enquiries yet.</td></tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script src="/static/admin.js"></script>
+</body>
+</html>

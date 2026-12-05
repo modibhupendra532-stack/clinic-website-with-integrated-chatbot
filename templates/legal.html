@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }} | Dr. Leena Srivastava</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="admin-header"><a class="brand" href="/"><span class="brand-mark">LS</span><span>Dr. Leena Srivastava<small>Dental Clinic</small></span></a><a class="text-link" href="/">Home</a></header>
+  <main class="container section">
+    <p class="eyebrow">Clinic information</p>
+    <h1 style="font-size:56px">{{ heading }}</h1>
+    <div style="max-width:760px;margin-top:28px;line-height:1.9;color:#637278">
+      {% for paragraph in body %}<p>{{ paragraph }}</p>{% endfor %}
+    </div>
+  </main>
+</body>
+</html>
