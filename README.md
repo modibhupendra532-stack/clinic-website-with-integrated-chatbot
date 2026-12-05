@@ -28,4 +28,12 @@ Open `/admin/login`. Set a strong `ADMIN_PASSWORD` in `.env` before logging in. 
 
 ## Deployment
 
-Set environment variables outside the repository, use HTTPS, and serve with a production WSGI server. SQLite is suitable for a small initial deployment but move to PostgreSQL for concurrent production traffic. Verify clinic hours, qualifications, offered services, and patient testimonial permissions before launch.
+### Vercel
+
+Vercel detects the root `app.py` Flask entrypoint and installs `requirements.txt`. Add `FLASK_SECRET_KEY` and `ADMIN_PASSWORD` in the Vercel project's environment variables, then redeploy. Vercel's writable `/tmp` is used for SQLite when `VERCEL` is set, which avoids startup failures caused by writing beside deployed source files.
+
+**Important:** `/tmp` is temporary serverless storage. Appointment and enquiry records stored there are not durable and may disappear between function instances. Configure a persistent hosted database before accepting real patient requests. For a persistent local or mounted SQLite database, set `DATABASE_PATH` to its writable file path. For concurrent production traffic, use PostgreSQL.
+
+### Other hosts
+
+Set environment variables outside the repository, use HTTPS, and serve with a production WSGI server. SQLite is suitable for a small initial deployment only when its file is on persistent storage. Verify clinic hours, qualifications, offered services, and patient testimonial permissions before launch.

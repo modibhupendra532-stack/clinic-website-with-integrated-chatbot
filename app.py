@@ -16,7 +16,9 @@ from werkzeug.middleware.proxy_fix import ProxyFix
 
 BASE_DIR = Path(__file__).resolve().parent
 load_dotenv(BASE_DIR / ".env")
-DATABASE = BASE_DIR / "clinic.db"
+DATABASE = Path(os.environ.get("DATABASE_PATH") or (
+    "/tmp/clinic.db" if os.environ.get("VERCEL") else BASE_DIR / "clinic.db"
+))
 
 app = Flask(__name__)
 app.secret_key = os.environ.get("FLASK_SECRET_KEY") or secrets.token_hex(32)
