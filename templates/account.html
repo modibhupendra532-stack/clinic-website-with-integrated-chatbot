@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Account | Dr. Leena Srivastava</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body class="admin-page">
+  <header class="admin-header">
+    <a class="brand" href="/">LS <span>Dental Clinic</span></a>
+    <form method="post" action="{{ url_for('sign_out') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="text-button" type="submit">Sign out</button>
+    </form>
+  </header>
+  <main class="admin-main">
+    <section class="admin-section account-card">
+      <p class="eyebrow">Your account</p>
+      <h1>Welcome, {{ user.name }}</h1>
+      <p>{{ user.email }}</p>
+      <p>Account role: <strong>{{ user.role|capitalize }}</strong></p>
+      {% if user.role in ("staff", "admin") %}
+        <a class="btn btn-primary" href="{{ url_for('admin_dashboard') }}">Open clinic dashboard</a>
+      {% else %}
+        <p>Use your account to securely access patient features. For appointments, submit a request through the clinic website.</p>
+        <a class="btn btn-secondary" href="/#appointment">Request an appointment</a>
+      {% endif %}
+    </section>
+  </main>
+</body>
+</html>

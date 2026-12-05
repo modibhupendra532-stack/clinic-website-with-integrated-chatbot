@@ -42,6 +42,14 @@
         <a href="#services">Services</a>
         <a href="#why-us">Why us</a>
         <a href="#contact">Contact</a>
+        {% set signed_in_user = current_user() %}
+        {% if signed_in_user %}
+          <a href="/account">My account</a>
+          {% if signed_in_user.role in ("staff", "admin") %}<a href="/admin">Clinic dashboard</a>{% endif %}
+        {% else %}
+          <a href="/signin">Sign in</a>
+          <a href="/signup">Create account</a>
+        {% endif %}
         <a class="nav-cta" href="#appointment">Book Appointment</a>
       </div>
     </nav>
